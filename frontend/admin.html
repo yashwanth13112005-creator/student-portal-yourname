@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<a href="/">Home</a>
+<a href="/contact.html">Contact</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2>Admin Dashboard</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody id="data"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+fetch("/api/data")
+.then(function(response){
+    return response.json();
+})
+.then(function(data){
+
+    var rows = "";
+
+    for(var i = 0; i < data.length; i++){
+        rows += "<tr>";
+        rows += "<td>" + data[i].name + "</td>";
+        rows += "<td>" + data[i].email + "</td>";
+        rows += "</tr>";
+    }
+
+    document.getElementById("data").innerHTML = rows;
+});
+</script>
+
+</body>
+</html>
